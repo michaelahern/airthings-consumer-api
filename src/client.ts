@@ -215,18 +215,16 @@ export class AirthingsClient {
             return;
         }
 
-        const response = await fetch(`https://accounts-api.airthings.com/v1/token`,
-            {
-                method: 'POST',
-                headers: {
-                    'Authorization': `Basic ${Buffer.from(`${this.#opts.clientId}:${this.#opts.clientSecret}`).toString('base64')}`,
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({
-                    grant_type: 'client_credentials'
-                })
-            }
-        );
+        const response = await fetch(`https://accounts-api.airthings.com/v1/token`, {
+            method: 'POST',
+            headers: {
+                'Authorization': `Basic ${Buffer.from(`${this.#opts.clientId}:${this.#opts.clientSecret}`).toString('base64')}`,
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                grant_type: 'client_credentials'
+            })
+        });
 
         await this.#handleFetchResponseError(response);
 
